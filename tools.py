@@ -1,4 +1,5 @@
 import os
+import json
 from typing import List
 
 import requests
@@ -49,7 +50,7 @@ def get_movie_by_title(title: str, full_plot: bool = False) -> str:
 
 @tool
 def search_movies(search_query: str) -> str:
-    """Найти несколько фильмов по ключевому слову в названии."""
+    """Найти фильмы по ключевому слову в названии и вернуть структурированный список для последующих tool-вызовов."""
     data = _call_omdb({"s": search_query})
 
     if data.get("Response") == "False":
@@ -62,13 +63,21 @@ def search_movies(search_query: str) -> str:
     if not movies:
         return f"По запросу '{search_query}' ничего не найдено."
 
-    lines = [f"Найдено фильмов по запросу '{search_query}':"]
-    for idx, movie in enumerate(movies, start=1):
-        lines.append(
-            f"{idx}. {movie.get('Title', 'N/A')} ({movie.get('Year', 'N/A')}) "
-            f"- тип: {movie.get('Type', 'N/A')}"
+    normalized = []
+    for movie in movies:
+        normalized.append(
+            {
+                "title": movie.get("Title", "N/A"),
+                "year": movie.get("Year", "N/A"),
+                "type": movie.get("Type", "N/A"),
+                "imdb_id": movie.get("imdbID", "N/A"),
+            }
         )
-    return "\n".join(lines)
+
+    return json.dumps(
+        {"query": search_query, "count": len(normalized), "movies": normalized},
+        ensure_ascii=False,
+    )
 
 
 @tool

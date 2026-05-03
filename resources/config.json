@@ -6,7 +6,7 @@
   },
   "local": {
     "model": "hf.co/bartowski/Llama-3.2-3B-Instruct-uncensored-GGUF:Q4_K_M",
-    "temperature": 0.2,
+    "temperature": 0.1,
     "base_url": "http://localhost:11434/v1",
     "api_key": "ollama"
   },
