@@ -1,146 +1,117 @@
 AI-агент "Киноманьяк".
 
-Реализация варианта 1.
+Реализация вариантов 1 и 2. Есть возможность выбора между локальной LLM и облачной в файле config.json.
 
 Вызов агента в файле agent.py
 
-Используется create_openai_tools_agent
-
-В файле tools.py находятся тулсы для create_openai_tools_agent.
+В файле tools.py находятся тулсы с обращением в API omdbapi.
 
 Системный промпт находится в папке ресурсов.
 
 Ниже пример общения с агентом:
 
+/Users/berzanovakynbek/PycharmProjects/MuvieManiac/.venv/bin/python /Users/berzanovakynbek/PycharmProjects/MuvieManiac/agent.py 
 Киноманьяк запущен. Напишите 'exit' для выхода.
 
-Вы: Как меня зовут?
+Вы: как меня зовут?
+
 
 > Entering new AgentExecutor chain...
-Пока не знаю — вы ещё не называли своё имя. Как к вам обращаться?
-
-Пояснение: инструменты не использовал, потому что вопрос личный, а не о фильмах. Если скажете имя (и, при желании, любимые жанры/режиссёров/фильмы), я запомню это для дальнейших рекомендаций.
-
-Вы: Акн. Обращайся ко мне по имени в каждом ответе. Дай топ 10 боевиков, по первым двум дай описание.
-
-> Entering new AgentExecutor chain...
-
-Invoking: `get_movie_rating` with `{'title': 'Mad Max: Fury Road'}`
-
-
-Рейтинг фильма 'Mad Max: Fury Road':
-IMDb: 8.1 (1,198,396 голосов)
-Другие источники: Internet Movie Database: 8.1/10; Rotten Tomatoes: 97%; Metacritic: 90/100
-Invoking: `get_movie_rating` with `{'title': 'Die Hard'}`
-
-
-Рейтинг фильма 'Die Hard':
-IMDb: 8.2 (1,021,784 голосов)
-Другие источники: Internet Movie Database: 8.2/10; Rotten Tomatoes: 94%; Metacritic: 72/100
-Invoking: `get_movie_rating` with `{'title': 'Terminator 2: Judgment Day'}`
-
-
-Рейтинг фильма 'Terminator 2: Judgment Day':
-IMDb: 8.6 (1,282,391 голосов)
-Другие источники: Internet Movie Database: 8.6/10; Rotten Tomatoes: 90%; Metacritic: 75/100
-Invoking: `get_movie_rating` with `{'title': 'The Matrix'}`
-
-
-Рейтинг фильма 'The Matrix':
-IMDb: 8.7 (2,243,093 голосов)
-Другие источники: Internet Movie Database: 8.7/10; Rotten Tomatoes: 83%; Metacritic: 73/100
-Invoking: `get_movie_rating` with `{'title': 'The Dark Knight'}`
-
-
-Рейтинг фильма 'The Dark Knight':
-IMDb: 9.1 (3,161,907 голосов)
-Другие источники: Internet Movie Database: 9.1/10; Rotten Tomatoes: 94%; Metacritic: 85/100
-Invoking: `get_movie_rating` with `{'title': 'Aliens'}`
-
-
-Рейтинг фильма 'Aliens':
-IMDb: 8.4 (839,261 голосов)
-Другие источники: Internet Movie Database: 8.4/10; Rotten Tomatoes: 93%; Metacritic: 84/100
-Invoking: `get_movie_rating` with `{'title': 'John Wick'}`
-
-
-Рейтинг фильма 'John Wick':
-IMDb: 7.5 (819,124 голосов)
-Другие источники: Internet Movie Database: 7.5/10; Rotten Tomatoes: 86%; Metacritic: 68/100
-Invoking: `get_movie_rating` with `{'title': 'The Raid: Redemption'}`
-
-
-Рейтинг фильма 'The Raid: Redemption':
-IMDb: 7.6 (225,910 голосов)
-Другие источники: Internet Movie Database: 7.6/10; Rotten Tomatoes: 87%; Metacritic: 73/100
-Invoking: `get_movie_rating` with `{'title': 'Raiders of the Lost Ark'}`
-
-
-Рейтинг фильма 'Raiders of the Lost Ark':
-IMDb: 8.4 (1,102,713 голосов)
-Другие источники: Internet Movie Database: 8.4/10; Rotten Tomatoes: 94%; Metacritic: 86/100
-Invoking: `get_movie_rating` with `{'title': 'Seven Samurai'}`
-
-
-Рейтинг фильма 'Seven Samurai':
-IMDb: 8.6 (397,770 голосов)
-Другие источники: Internet Movie Database: 8.6/10; Rotten Tomatoes: 100%; Metacritic: 98/100
-Invoking: `get_movie_by_title` with `{'title': 'Mad Max: Fury Road', 'full_plot': False}`
-
-
-Фильм: Mad Max: Fury Road (2015)
-Жанр: Action, Adventure, Sci-Fi
-Режиссер: George Miller
-Актеры: Tom Hardy, Charlize Theron, Nicholas Hoult
-IMDb рейтинг: 8.1
-Сюжет: In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler in search for her homeland with the aid of a group of female prisoners, a psychotic worshipper and a drifter named Max.
-Invoking: `get_movie_by_title` with `{'title': 'Die Hard', 'full_plot': False}`
-
-
-Фильм: Die Hard (1988)
-Жанр: Action, Thriller
-Режиссер: John McTiernan
-Актеры: Bruce Willis, Alan Rickman, Bonnie Bedelia
-IMDb рейтинг: 8.2
-Сюжет: A New York City cop, John McClane, tries to save his estranged wife and several others taken hostage by terrorists during a Christmas Eve party at the Nakatomi Plaza Skyscraper in Los Angeles, California.Акн, держи мой топ-10 боевиков с рейтингами, а по первым двум — краткие описания.
-
-1) Mad Max: Fury Road (2015) — IMDb 8.1; Rotten Tomatoes 97%; Metacritic 90
-Описание: В постапокалиптической пустоши воительница Фуриоса бежит от тирана Иммортана Джо вместе с группой пленниц. К беглецам вынужденно присоединяется молчаливый странник Макс, и вместе они прорываются через безумные погони и бои на колесах.
-
-2) Die Hard (Крепкий орешек, 1988) — IMDb 8.2; Rotten Tomatoes 94%; Metacritic 72
-Описание: Нью-йоркский полицейский Джон Макклейн оказывается в захваченном террористами небоскрёбе в Лос-Анджелесе. Один против банды, он ведёт партизанскую войну по этажам, пытаясь спасти жену и заложников.
-
-3) Terminator 2: Judgment Day (1991) — IMDb 8.6; Rotten Tomatoes 90%; Metacritic 75
-4) The Matrix (1999) — IMDb 8.7; Rotten Tomatoes 83%; Metacritic 73
-5) The Dark Knight (2008) — IMDb 9.1; Rotten Tomatoes 94%; Metacritic 85
-6) Aliens (1986) — IMDb 8.4; Rotten Tomatoes 93%; Metacritic 84
-7) John Wick (2014) — IMDb 7.5; Rotten Tomatoes 86%; Metacritic 68
-8) The Raid: Redemption (2011) — IMDb 7.6; Rotten Tomatoes 87%; Metacritic 73
-9) Raiders of the Lost Ark (1981) — IMDb 8.4; Rotten Tomatoes 94%; Metacritic 86
-10) Seven Samurai (1954) — IMDb 8.6; Rotten Tomatoes 100%; Metacritic 98
-
-Как я работал: параллельно запросил рейтинги для всех фильмов и отдельные карточки для первых двух, чтобы дать точные описания.
-
-Если хочешь, Акн, могу подстроить топ под твои вкусы (например, больше современного, азиатского или хардкорного экшена).
+Пока не знаю — вы ещё не представились. Как к вам обращаться?
+Заодно расскажите, какие жанры и режиссёры вам нравятся, чтобы я запомнил и подбирал фильмы точнее.
 
 > Finished chain.
-Киноманьяк: Акн, держи мой топ-10 боевиков с рейтингами, а по первым двум — краткие описания.
+Киноманьяк: Пока не знаю — вы ещё не представились. Как к вам обращаться?
+Заодно расскажите, какие жанры и режиссёры вам нравятся, чтобы я запомнил и подбирал фильмы точнее.
 
-1) Mad Max: Fury Road (2015) — IMDb 8.1; Rotten Tomatoes 97%; Metacritic 90
-Описание: В постапокалиптической пустоши воительница Фуриоса бежит от тирана Иммортана Джо вместе с группой пленниц. К беглецам вынужденно присоединяется молчаливый странник Макс, и вместе они прорываются через безумные погони и бои на колесах.
+Вы: меня Акн зовут. Не могу вспомниь название сериала, помню первое слово - Острые. Найди сериал.
 
-2) Die Hard (Крепкий орешек, 1988) — IMDb 8.2; Rotten Tomatoes 94%; Metacritic 72
-Описание: Нью-йоркский полицейский Джон Макклейн оказывается в захваченном террористами небоскрёбе в Лос-Анджелесе. Один против банды, он ведёт партизанскую войну по этажам, пытаясь спасти жену и заложников.
 
-3) Terminator 2: Judgment Day (1991) — IMDb 8.6; Rotten Tomatoes 90%; Metacritic 75
-4) The Matrix (1999) — IMDb 8.7; Rotten Tomatoes 83%; Metacritic 73
-5) The Dark Knight (2008) — IMDb 9.1; Rotten Tomatoes 94%; Metacritic 85
-6) Aliens (1986) — IMDb 8.4; Rotten Tomatoes 93%; Metacritic 84
-7) John Wick (2014) — IMDb 7.5; Rotten Tomatoes 86%; Metacritic 68
-8) The Raid: Redemption (2011) — IMDb 7.6; Rotten Tomatoes 87%; Metacritic 73
-9) Raiders of the Lost Ark (1981) — IMDb 8.4; Rotten Tomatoes 94%; Metacritic 86
-10) Seven Samurai (1954) — IMDb 8.6; Rotten Tomatoes 100%; Metacritic 98
+> Entering new AgentExecutor chain...
 
-Как я работал: параллельно запросил рейтинги для всех фильмов и отдельные карточки для первых двух, чтобы дать точные описания.
+Invoking: `search_movies` with `{'search_query': 'Острые'}`
+responded: План действий: сначала поищу по ключевому слову "Острые", чтобы найти все релевантные названия. Затем возьму подробности и рейтинги у главного совпадения, чтобы подтвердить, что это тот самый сериал.
+Запускаю поиск по ключевому слову.
 
-Если хочешь, Акн, могу подстроить топ под твои вкусы (например, больше современного, азиатского или хардкорного экшена).
+Не удалось выполнить поиск по запросу 'Острые': Too many results.
+Invoking: `search_movies` with `{'search_query': 'Острые козырьки'}`
+
+
+Не удалось выполнить поиск по запросу 'Острые козырьки': Too many results.
+Invoking: `search_movies` with `{'search_query': 'Острые предметы'}`
+
+
+Не удалось выполнить поиск по запросу 'Острые предметы': Too many results.
+Invoking: `get_movie_by_title` with `{'title': 'Острые козырьки'}`
+responded: Уточняю два самых вероятных варианта сериалов на русском: «Острые козырьки» и «Острые предметы». Беру точные карточки, чтобы подтвердить.
+
+Не удалось найти фильм 'Острые козырьки': Movie not found!
+Invoking: `get_movie_by_title` with `{'title': 'Peaky Blinders', 'full_plot': False}`
+responded: Похоже, по русским названиям сервис возвращает слишком много совпадений. Проверю два самых вероятных варианта по оригинальным титулам: Peaky Blinders (Острые козырьки) и Sharp Objects (Острые предметы), а затем подтяну рейтинги, чтобы вы могли узнать нужный.
+
+Фильм: Peaky Blinders (2013–2022)
+Жанр: Crime, Drama
+Режиссер: N/A
+Актеры: Cillian Murphy, Paul Anderson, Sophie Rundle
+IMDb рейтинг: 8.7
+Сюжет: A gangster family epic set in 1919 Birmingham, England; centered on a gang who sew razor blades in the peaks of their caps, and their fierce boss Tommy Shelby.
+Invoking: `get_movie_by_title` with `{'title': 'Sharp Objects', 'full_plot': False}`
+responded: Похоже, по русским названиям сервис возвращает слишком много совпадений. Проверю два самых вероятных варианта по оригинальным титулам: Peaky Blinders (Острые козырьки) и Sharp Objects (Острые предметы), а затем подтяну рейтинги, чтобы вы могли узнать нужный.
+
+Фильм: Sharp Objects (2018)
+Жанр: Crime, Drama, Mystery
+Режиссер: N/A
+Актеры: Amy Adams, Patricia Clarkson, Chris Messina
+IMDb рейтинг: 8.0
+Сюжет: After treating her mental illness, crime reporter Camille Preaker returns to her hometown to solve the murder of two young girls. However, she is forced to face and deal with her own demons too.
+Invoking: `get_movie_rating` with `{'title': 'Peaky Blinders'}`
+
+
+Рейтинг фильма 'Peaky Blinders':
+IMDb: 8.7 (771,795 голосов)
+Другие источники: Internet Movie Database: 8.7/10
+Invoking: `get_movie_rating` with `{'title': 'Sharp Objects'}`
+
+
+Рейтинг фильма 'Sharp Objects':
+IMDb: 8.0 (136,097 голосов)
+Другие источники: Internet Movie Database: 8.0/10Акн, есть два самых вероятных сериала с началом «Острые». Я проверил точные карточки и рейтинги, чтобы вы узнали нужный:
+
+1) Острые козырьки (Peaky Blinders, 2013–2022)
+- Жанр: криминальная драма
+- Кратко: Бирмингем, 1919; банда с лезвиями в козырьках и их лидер Томми Шелби
+- Главные: Cillian Murphy, Paul Anderson, Sophie Rundle
+- Рейтинг IMDb: 8.7 (≈771 тыс. голосов)
+
+2) Острые предметы (Sharp Objects, 2018)
+- Жанр: криминальная драма, мистерия (мини‑сериал)
+- Кратко: репортёр Камилла возвращается в родной город расследовать убийства и сталкивается с личными демонами
+- Главные: Amy Adams, Patricia Clarkson, Chris Messina
+- Рейтинг IMDb: 8.0 (≈136 тыс. голосов)
+
+Это один из них? Если нет — подскажите любую деталь: страну, актёра, примерный год, о чём сюжет или сколько серий, и я быстро найду точный сериал.
+
+Как действовал: сначала уточнил два самых частых варианта «Острые…», затем получил точные карточки и рейтинги, чтобы подтвердить совпадение.
+
+> Finished chain.
+Киноманьяк: Акн, есть два самых вероятных сериала с началом «Острые». Я проверил точные карточки и рейтинги, чтобы вы узнали нужный:
+
+1) Острые козырьки (Peaky Blinders, 2013–2022)
+- Жанр: криминальная драма
+- Кратко: Бирмингем, 1919; банда с лезвиями в козырьках и их лидер Томми Шелби
+- Главные: Cillian Murphy, Paul Anderson, Sophie Rundle
+- Рейтинг IMDb: 8.7 (≈771 тыс. голосов)
+
+2) Острые предметы (Sharp Objects, 2018)
+- Жанр: криминальная драма, мистерия (мини‑сериал)
+- Кратко: репортёр Камилла возвращается в родной город расследовать убийства и сталкивается с личными демонами
+- Главные: Amy Adams, Patricia Clarkson, Chris Messina
+- Рейтинг IMDb: 8.0 (≈136 тыс. голосов)
+
+Это один из них? Если нет — подскажите любую деталь: страну, актёра, примерный год, о чём сюжет или сколько серий, и я быстро найду точный сериал.
+
+Как действовал: сначала уточнил два самых частых варианта «Острые…», затем получил точные карточки и рейтинги, чтобы подтвердить совпадение.
+
+Вы: exit
+
+Киноманьяк: До встречи! Приятного просмотра.
